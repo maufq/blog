@@ -4,6 +4,9 @@ Blog estático, sin dependencias, diseñado para publicarse con GitHub Pages.
 
 ## Publicación inicial
 
+
+WRONG
+
 El repositorio ya queda preparado para que GitHub Pages sirva la rama `gh-pages`.
 Tras el primer despliegue, estará disponible en:
 
