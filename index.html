@@ -3,8 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Notas sobre tecnología, aprendizaje y proyectos." />
+    <meta name="description" content="Notas sobre tecnología, aprendizaje y proyectos personales de Mauro." />
+    <meta name="theme-color" content="#2c001e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Mauro · Notas y proyectos" />
+    <meta property="og:title" content="Mauro · Notas y proyectos" />
+    <meta property="og:description" content="Un lugar para escribir sobre tecnología, aprendizaje y los proyectos que merecen quedarse." />
+    <meta property="og:url" content="https://maufq.github.io/blog/" />
+    <link rel="canonical" href="https://maufq.github.io/blog/" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Mauro · Notas y proyectos" href="https://maufq.github.io/blog/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&display=swap" />
     <title>Mauro · Notas y proyectos</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mauro-blog-theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script src="assets/js/main.js" defer></script>
   </head>
@@ -17,7 +40,23 @@
         </a>
         <div class="nav-links">
           <a href="#articulos">Artículos</a>
-          <a class="nav-button" href="#suscribete">Contacto <span aria-hidden="true">↗</span></a>
+          <button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a class="nav-button" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
@@ -25,7 +64,7 @@
     <main>
       <section class="hero container">
         <div class="hero-copy reveal">
-          <p class="kicker">NOTAS PERSONALES · 2026</p>
+          <p class="kicker">NOTAS PERSONALES · 2027</p>
           <h1>Ideas para<br /><em>hacer mejor.</em></h1>
           <p>
             Un lugar para escribir sobre tecnología, aprendizaje y los proyectos que merecen quedarse.
@@ -57,6 +96,7 @@
             <a href="posts/code-crawler.html">
               <div class="card-art card-art-graph">
                 <span>01</span>
+                <span class="featured-badge">DESTACADO</span>
                 <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <line x1="200" y1="118" x2="112" y2="70" /><line x1="200" y1="118" x2="292" y2="62" />
                   <line x1="200" y1="118" x2="140" y2="170" /><line x1="200" y1="118" x2="276" y2="168" />
@@ -84,7 +124,7 @@
                 <strong>hola<span>.</span></strong>
               </div>
               <div class="card-content">
-                <p class="post-meta">11 AGO 2026 · 3 MIN</p>
+                <p class="post-meta">11 AGO 2026 · 1 MIN</p>
                 <h3>Bienvenido a mi nuevo blog</h3>
                 <p>El propósito de este espacio y las ideas que quiero explorar aquí.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -99,7 +139,7 @@
                 <code>&lt;/&gt;</code>
               </div>
               <div class="card-content">
-                <p class="post-meta">08 AGO 2026 · 5 MIN</p>
+                <p class="post-meta">08 AGO 2026 · 1 MIN</p>
                 <h3>Construir software que se entienda</h3>
                 <p>La claridad como punto de partida de cualquier proyecto técnico.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -114,7 +154,7 @@
                 <i></i><i></i><i></i>
               </div>
               <div class="card-content">
-                <p class="post-meta">03 AGO 2026 · 4 MIN</p>
+                <p class="post-meta">03 AGO 2026 · 1 MIN</p>
                 <h3>Documentar para pensar mejor</h3>
                 <p>Escribir no solo conserva decisiones: ayuda a tomar las siguientes.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -129,7 +169,7 @@
                 <div></div>
               </div>
               <div class="card-content">
-                <p class="post-meta">29 JUL 2026 · 3 MIN</p>
+                <p class="post-meta">29 JUL 2026 · 1 MIN</p>
                 <h3>Menos herramientas, más foco</h3>
                 <p>Elegir una herramienta sencilla también es una decisión de diseño.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -139,11 +179,16 @@
         </div>
       </section>
 
-      <section id="suscribete" class="contact-section">
+      <section id="contacto" class="contact-section">
         <div class="container reveal">
           <p class="kicker">MANTENGÁMONOS EN CONTACTO</p>
           <h2>¿Hablamos?</h2>
-          <a href="mailto:hola@example.com">hola@example.com <span aria-hidden="true">↗</span></a>
+          <p class="contact-copy">
+            Puedes ver mis proyectos, abrir un issue o seguir lo que voy publicando en GitHub.
+          </p>
+          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">
+            github.com/maufq <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </main>
@@ -151,7 +196,13 @@
     <footer class="site-footer">
       <div class="container">
         <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
-        <p>© 2026 · Hecho con HTML, CSS y curiosidad.</p>
+        <div class="footer-meta">
+          <a href="feed.xml">RSS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <p>© 2027 · Hecho con HTML, CSS y curiosidad.</p>
+        </div>
       </div>
     </footer>
   </body>

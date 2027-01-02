@@ -1,0 +1,40 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate files
+        run: |
+          test -f index.html
+          test -f feed.xml
+          test -f assets/css/styles.css
+          test -f assets/js/main.js
+          grep -qi '<!doctype html>' index.html
+
+      - name: Deploy to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages-temp
+          git rm -rf .
+          git checkout main -- index.html feed.xml assets posts
+          touch .nojekyll
+          git add index.html feed.xml assets posts .nojekyll
+          git commit -m "Deploy GitHub Pages"
+          git branch -M gh-pages-temp gh-pages
+          git push --force origin gh-pages
