@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Silph Co. 0.15: un estudio web multiagente con ejemplo de ejecución real en Gemini 3.5 Flash Lite, ocho ambientes, equipos bajo demanda, comprobaciones estáticas y publicación selectiva." />
+    <meta name="theme-color" content="#2c001e" />
+    <meta name="blog-root" content="../" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Mauro · Notas y proyectos" />
+    <meta property="og:title" content="Silph Co. 0.15: de una oficina 3D a un estudio multiagente · Mauro" />
+    <meta property="og:description" content="Casos prácticos del valor que aporta Silph Co. 0.15, recorrido paso a paso de una ejecución real con Gemini 3.5 Flash Lite, revisión con diffs y publicación selectiva." />
+    <meta property="og:url" content="https://maufq.github.io/blog/posts/silph-co.html" />
+    <meta property="og:image" content="https://maufq.github.io/blog/assets/img/silph-co/neon-district.png" />
+    <link rel="canonical" href="https://maufq.github.io/blog/posts/silph-co.html" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Mauro · Notas y proyectos" href="https://maufq.github.io/blog/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&display=swap" />
+    <title>Silph Co. 0.15: de una oficina 3D a un estudio multiagente · Mauro</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mauro-blog-theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Navegación principal">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="nav-links">
+          <a href="../#articulos">Artículos</a>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar artículos y comandos" title="Buscar (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span class="search-trigger-label">Buscar</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
+          <button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a class="nav-button" href="../#contacto">Contacto <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido" class="article container">
+      <a class="back-link" href="../">← Todos los artículos</a>
+      <header class="article-header reveal">
+        <div class="article-meta-bar">
+          <div class="article-meta-group">
+            <p class="post-meta">02 ENE 2027 · 10 MIN</p>
+            <span class="tag-pill">Proyecto</span>
+          </div>
+          <button type="button" class="copy-link-btn" data-copy-url>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Copiar enlace
+          </button>
+        </div>
+        <h1>Silph Co. 0.15: de una oficina 3D a un estudio multiagente</h1>
+        <p class="article-summary">Qué valor aporta frente a un chat convencional, cómo funciona una ejecución real con Gemini 3.5 Flash Lite de principio a fin y qué ha cambiado en la versión 0.15.</p>
+      </header>
+
+      <div class="article-body">
+        <p>Un chat de IA resuelve muy bien una pregunta rápida, pero enseguida enseña sus costuras cuando le pides trabajo de verdad: investigar, diseñar, escribir código que pase comprobaciones reales, revisar fallos y entregar algo auditable antes de mezclarlo en un repositorio. Al final el cuello de botella eres tú copiando contexto entre pestañas, revisando código a ojo y pagando el modelo más caro hasta para tareas mecánicas.</p>
+        <p><strong>Silph Co.</strong> empezó como una oficina web en 3D donde varios agentes especializados se repartían tareas. En la <strong>versión 0.15</strong> se ha convertido en un <strong>Estudio</strong> completo que une delegación, ejecución multi-proveedor, verificación con herramientas reales y recuperación en un único flujo trazable.</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/neon-district.png" width="1024" height="640" alt="Silph Co. 0.15 en el ambiente Neon District en modo noche, con los agentes operando en la escena 3D, el historial de Dialga a la izquierda y el desglose de Ho-Oh con el ahorro de Necrozma a la derecha" />
+          <figcaption>Silph Co. 0.15 en el ambiente <code>Neon District</code> (modo noche): el escenario y la identidad de los agentes se adaptan en vivo mientras se mantiene el registro completo de la misión.</figcaption>
+        </figure>
+
+        <h2>Qué valor aporta frente a un chat convencional</h2>
+        <p>La parte visual en 3D llama la atención, pero el motivo por el que merece la pena usar Silph Co. en el día a día está en cinco problemas prácticos que un chat normal deja en tus manos:</p>
+
+        <h3>1. El código llega comprobado con herramientas reales antes de que lo toques</h3>
+        <p>Cuando pides un script de Bash, un módulo de Terraform o un pipeline de GitLab CI en un chat, el modelo suena igual de seguro cuando acierta que cuando cuela un error de sintaxis o una bandera obsoleta. En Silph Co., <strong>Reshiram</strong> pasa cada fichero generado por herramientas estáticas reales —<code>bash -n</code>, ShellCheck, <code>ruff</code>, <code>terraform fmt</code>, TFLint y validadores de YAML, JSON o GitLab CI— sin ejecutar nunca código no fiable. Si algo falla, el agente recibe el error exacto, corrige el fichero y el almacén versionado (<em>PC de Bill</em>) guarda el <em>diff</em> <code>v1 → v2</code> para que veas exactamente qué se arregló.</p>
+
+        <h3>2. Versatilidad multi-proveedor y costes reales por tarea</h3>
+        <p>No tienes que casarte con un único proveedor ni pagar el modelo más caro para tareas mecánicas. En una misma instancia puedes tener activas varias conexiones a la vez —<strong>Claude API</strong>, <strong>Claude Code</strong>, <strong>Google Gemini</strong>, <strong>OpenAI</strong>, <strong>Codex</strong>, <strong>OpenRouter</strong>, <strong>Mistral</strong>, <strong>Groq</strong>, <strong>DeepSeek</strong>, <strong>xAI</strong> o <strong>Ollama</strong> local— y, solo si quieres, asignar a cada agente un proveedor y modelo concreto (por ejemplo, que un especialista use <em>Claude Sonnet</em>, otro <em>GPT-4.1</em> o <em>DeepSeek</em> y el resto <em>Gemini Flash</em>). <strong>Necrozma</strong> enruta el esfuerzo y el modelo por tarea, mientras <strong>Ho-Oh</strong> calcula el gasto real multiplicando los tokens de entrada, salida y lectura de caché por las <strong>tarifas oficiales publicadas de cada modelo</strong> (o por tarifas manuales si prefieres fijar las tuyas) y lo compara contra hacerlo todo en Opus.</p>
+
+        <h3>3. Sanea repositorios reales sin tocar tu rama de trabajo (ni llamar a la IA cuando sobra)</h3>
+        <p>Apuntar un agente a una carpeta con trabajo a medias o un <code>.env</code> da respeto. <strong>Palkia</strong> monta tus repositorios en solo lectura y clona únicamente lo confirmado en la rama actual. Antes siquiera de gastar un token, <strong>Xerneas</strong> analiza el repositorio entero en menos de un segundo (nota de 0 a 100) y aplica <strong>arreglos instantáneos sin IA</strong> para lo que las herramientas ya saben corregir solas —como <code>terraform fmt</code> o los parches de ShellCheck— dejándote una rama <code>silph/&lt;misión&gt;</code> lista para revisar. Solo lo que requiere criterio pasa al equipo, y al final <code>python -m silph.publish</code> deja aprobar y publicar únicamente los ficheros que elijas.</p>
+
+        <h3>4. Entregas con contrato verificable y detección de regresiones</h3>
+        <p>Si una entrega tiene que incluir sí o sí secciones como «Presupuesto» o «Plan de reversión», en la 0.15 las marcas en <strong>Textos obligatorios</strong> (hasta 12 requisitos, reutilizables en plantillas y rutinas programadas con <em>Celebi</em>). Si falta alguno al cerrar, Silph exige corregirlo antes de dar la misión por buena. Y cuando iteras sobre una misión anterior («añade métricas de latencia»), <strong>Revisión de entrega</strong> compara comprobación a comprobación por ruta y herramienta para señalarte qué se arregló, qué quedó pendiente y si apareció alguna <em>regresión</em>.</p>
+
+        <h3>5. Si una API externa falla a mitad, no pierdes el trabajo ni se maquilla el resultado</h3>
+        <p>Las APIs de IA fallan, devuelven 429 o cortan una petición sin avisar. En un chat pierdes el hilo; en Silph Co. el estado vive en el registro de eventos (<em>Raikou</em> / <em>Dialga</em>), los ficheros ya entregados se conservan intactos, las tareas sin cerrar aparecen explícitamente en <strong>Revisión de entrega</strong> y puedes pulsar <strong>Preparar correcciones</strong> o recuperar la misión con un borrador editable enlazando los archivos previos en <code>anterior/</code>.</p>
+
+        <h2>Una ejecución real paso a paso (con Gemini 3.5 Flash Lite)</h2>
+        <p>Para ver todo esto fuera de una simulación, esta es una misión real lanzada en la instancia local de la 0.15 contra <strong>Google Gemini (<code>gemini-3.5-flash-lite</code>)</strong> con un encargo de administración de sistemas habitual:</p>
+        <blockquote>
+          <p>«quiero un script bash que me permita ver todo lo referente a almacenamiento en el sistema operativo»</p>
+        </blockquote>
+        <p>Qué ocurrió en <strong>36 segundos</strong> (149,5 k tokens totales: 137.935 de entrada y 11.572 de salida; con las tarifas oficiales de <code>gemini-3.5-flash-lite</code> —<code>0,30 / 2,50 USD</code> por millón— equivale a unos <strong>0,07 $</strong> frente a ~<strong>0,78 $</strong> haciéndolo todo en Opus):</p>
+        <ul>
+          <li><strong>Equipo elástico en acción</strong>: aunque el catálogo tiene 15 agentes, la misión bajo demanda solo activó a <strong>3</strong> —<em>Rayquaza</em> (planificación e integración), <em>Regigigas</em> (implementación) y <em>Giratina</em> (revisión y verificación). Los otros 12 especialistas no se encendieron ni consumieron un solo token.</li>
+          <li><strong>Entregable real y usable</strong>: <em>Regigigas</em> creó <code>src/storage_info.sh</code> (276 líneas, 8,6 KB) con opciones por línea de comandos (<code>-f</code> sistemas de ficheros e inodos con <code>df</code>, <code>-b</code> bloques y particiones con <code>lsblk</code>/<code>fdisk</code>, <code>-i</code> estadísticas de E/S con <code>iostat</code> y respaldo a <code>/proc/diskstats</code>, <code>-d</code> directorios pesados con <code>du</code>, <code>-s</code> salud SMART con <code>smartctl</code> controlando si hay permisos <code>root</code>, y <code>-a</code> informe completo con colores <code>tput</code>) junto a su guía técnica en <code>ENTREGABLE.md</code> (10 KB).</li>
+          <li><strong>Un fallo real de proveedor manejado con transparencia</strong>: durante <code>T2</code> (<em>Revisión de calidad</em>), <em>Giratina</em> leyó los ficheros y ejecutó Reshiram (<code>2 de 2 comprobaciones correctas</code>), pero al cerrar la tarea la API devolvió <code>gemini temporalmente no disponible</code>. En lugar de descartar el script ya validado o fingir que no pasó nada, <em>Rayquaza</em> lanzó <code>T3</code> (<em>Verificación final</em>, aprobada por <em>Giratina</em>) y <strong>Revisión de entrega</strong> dejó visible el aviso exacto: <code>1 puntos por revisar · Tarea sin cerrar · T2</code>, junto a las descargas individuales y el <code>Informe .md</code>.</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/gemini-entrega.png" width="1024" height="876" loading="lazy" alt="Modal de entrega real ejecutada con Google Gemini 3.5 Flash Lite en 36 segundos: solo 3 agentes activados, veredicto de Giratina, 2 de 2 comprobaciones en Reshiram, botones de descarga individual para ENTREGABLE.md y src/storage_info.sh, y aviso transparente de T2 sin cerrar en Revisión de entrega" />
+          <figcaption>Ejecución real con <code>gemini-3.5-flash-lite</code> (36 s, 3 agentes): verificación de Giratina, 2 de 2 en Reshiram, descarga individual por archivo y aviso transparente en <em>Revisión de entrega</em> tras el error temporal de API en T2.</figcaption>
+        </figure>
+
+        <p>Pero el ejemplo más claro del valor de Silph Co. aparece al pulsar <strong>Ver cambios</strong> en <code>src/storage_info.sh</code> (<code>v2 · 2 versiones</code>). Entre la primera versión que escribió el modelo y la versión final entregada, las comprobaciones estáticas y la revisión interna destaparon dos fallos reales en <code>show_disk_io()</code> que habrían llegado rotos en un chat normal:</p>
+        <ul>
+          <li><strong>Descuadre de formato en <code>printf</code></strong>: en <code>v1</code>, tanto la cabecera como la fila de datos pasaban <strong>5 argumentos</strong> a un formato con solo <strong>4 especificadores</strong> (<code>"%-10s %-12s %-15s %-15s\n"</code>), lo que habría descolocado toda la tabla de E/S en pantalla.</li>
+          <li><strong>Columna equivocada en <code>/proc/diskstats</code> y subshell innecesario</strong>: <code>v1</code> extraía <code>$12</code> con <code>awk … | while read</code> (el campo 12 de <code>/proc/diskstats</code> son operaciones en vuelo, no sectores escritos). En <code>v2</code> pasó a lectura directa en Bash puro (<code>while read -r _ _ dev r_ios _ r_sec _ w_ios _ w_sec _ _ _ &lt; /proc/diskstats</code>) con el desplazamiento correcto y superando <code>bash -n</code> y <code>shellcheck</code> al 100 %.</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/gemini-diff.png" width="1024" height="640" loading="lazy" alt="Visor de cambios v1 a v2 de src/storage_info.sh generado por Gemini 3.5 Flash Lite mostrando en rojo el printf con 4 especificadores y awk sobre /proc/diskstats, y en verde la corrección con 5 especificadores y while read en Bash puro" />
+          <figcaption>Diff real <code>v1 → v2</code> de <code>src/storage_info.sh</code> en el visor de la 0.15: el propio flujo detectó y corrigió el bug de <code>printf</code> y la lectura de columnas de <code>/proc/diskstats</code> antes de entregar el script.</figcaption>
+        </figure>
+
+        <h2>Del santuario al Estudio: 8 ambientes y vistas de trabajo</h2>
+        <p>En la 0.15, pulsar <code>Ctrl+K</code> abre <strong>Estudio</strong>, que separa el motor de ejecución de cómo prefieres verlo y trabajar con él:</p>
+        <ul>
+          <li><strong>Ocho ambientes intercambiables en caliente</strong>: <em>Silph Classic</em>, <em>Orbital</em>, <em>Arcana</em>, <em>Neon District</em>, <em>Corporate</em>, <em>Voxel World</em>, <em>Cat Café</em> y <em>Terminal</em>. Cambiar de mundo mantiene intacta la misión y adapta paleta, escenario y alias del equipo; tus preferencias y alias se exportan en un perfil JSON portable.</li>
+          <li><strong>Cinco vistas centrales</strong>: <em>Escena</em> 3D (más <em>Plano 2D</em> sin WebGL), <strong>Kanban</strong> para ver colas y cierres, <strong>Grafo</strong> para localizar bloqueos entre dependencias, <strong>Cronología</strong> y <strong>Terminal</strong>.</li>
+          <li><strong>Biblioteca con búsqueda SQLite FTS5</strong>: desde el mismo buscador encuentras cualquier texto dentro de entregas finalizadas (indexadas localmente por misión), junto a la bandeja de incidencias, paneles redimensionables y carga diferida de <code>three.js</code> (~510 kB de entrada frente a 1,31 MB del módulo 3D).</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/estudio.png" width="1024" height="640" loading="lazy" alt="Panel Estudio de Silph Co. 0.15 mostrando los ocho ambientes con miniaturas SVG, las vistas centrales (Escena, Kanban, Grafo, Cronología, Terminal) y el buscador superior" />
+          <figcaption>El panel <em>Estudio</em> en la 0.15: buscador FTS5, ocho ambientes, vistas de trabajo y controles de calidad gráfica, iluminación y accesibilidad.</figcaption>
+        </figure>
+
+        <h2>Ecosistema multi-proveedor: cada agente con su modelo</h2>
+        <p>Una de las mayores ventajas prácticas de Silph Co. 0.15 es no depender de un único proveedor. Sobre la misma instancia puedes conectar <strong>Claude API</strong>, <strong>Claude Code</strong> (incluido en la imagen Docker para usar tu plan), <strong>Google Gemini</strong>, <strong>ChatGPT vía Codex</strong> (código de dispositivo), <strong>OpenAI API</strong>, <strong>OpenRouter</strong> (PKCE), <strong>Mistral</strong>, <strong>Groq</strong>, <strong>DeepSeek</strong>, <strong>xAI</strong>, <strong>Ollama</strong> y servidores compatibles, además de <strong>Latias</strong> para probar gratis.</p>
+        <p>En <strong>Modelo por agente (opcional)</strong> solo aparecen tus conexiones activas: si no tocas nada, todo el equipo usa el proveedor principal; si quieres afinar, despliegas el selector y eliges proveedor y modelo concreto por agente —o escribes cualquier identificador de modelo compatible con esa conexión—, activas respaldo automático ante fallos y dejas que Ho-Oh calcule automáticamente el coste con los tokens consumidos y las tarifas oficiales de cada modelo.</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/multi-proveedor.png" width="1024" height="640" loading="lazy" alt="Panel de Nueva misión en Silph Co. 0.15 mostrando Google Gemini con tarifa oficial automática (0,30 / 2,50 USD por 1M), conexiones activas (OpenAI, Google Gemini y DeepSeek), optimización por precio y asignación individual de Regigigas a OpenAI gpt-4.1" />
+          <figcaption>Selector opcional de <em>Modelo por agente</em> en la 0.15: solo muestra conexiones activas, aplica tarifas oficiales por modelo (<code>0,30 / 2,50 USD</code> en Gemini, <code>0,40 / 1,60</code> en OpenAI, <code>0,27 / 1,10</code> en DeepSeek) y permite combinar modelos distintos en la misma misión.</figcaption>
+        </figure>
+
+        <p>En tareas complejas donde entran varios especialistas —los 15 perfiles en <code>team/</code> más hasta 4 apoyos temporales acotados por misión, regulados por perfiles de recursos (<em>Ahorro</em>, <em>Equilibrio</em>, <em>Intensivo</em>) y un semáforo de 1 a 16 inferencias simultáneas—, la vista <strong>Grafo</strong> permite comprobar de un vistazo qué tareas desbloquean a cuáles y dónde se concentra el consumo:</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/grafo.png" width="1024" height="640" loading="lazy" alt="Vista Grafo en Silph Co. 0.15 (simulación Latias) mostrando las dependencias entre las tareas T1 a T11, el resumen de Dialga y el desglose de Ho-Oh con un 42 por ciento de ahorro de Necrozma" />
+          <figcaption>Vista <em>Grafo</em> (simulación Latias de un proyecto completo de 11 tareas): dependencias entre especialistas y desglose en vivo de Ho-Oh y Necrozma (42 % de ahorro estimado frente a todo en Opus).</figcaption>
+        </figure>
+
+        <p>Para el uso continuado, la 0.15 suma también la parte menos vistosa pero imprescindible cuando una herramienta pasa de experimento a rutina:</p>
+        <ul>
+          <li><strong>Publicación selectiva por CLI</strong>: <code>python -m silph.publish</code> valida un parche con solo los ficheros aprobados frente a la rama y ascendencia Git, crea una rama <code>aprobada/…</code> (con <code>--sign</code> opcional) y puede hacer <code>--push</code>, abrir PR en borrador (<code>--draft</code>) o disparar un workflow manual.</li>
+          <li><strong>Operaciones con GitHub y conciliación de costes</strong>: consulta de solo lectura de ramas, commits, incidencias y Actions para lanzar misiones desde un <em>issue</em>, además de conciliación mensual del registro local frente a tu factura real.</li>
+          <li><strong>Copias portables y mantenimiento sin conexión</strong>: <code>silph.backup</code> exporta y restaura copias <code>silph-v1</code> (sin secretos) y <code>silph.maintenance</code> permite comprobar integridad, migrar esquemas y archivar misiones antiguas en frío.</li>
+        </ul>
+
+        <h2>Lo que aprendí por el camino</h2>
+
+        <h3>Simular de verdad cambia cómo construyes</h3>
+        <p><em>Latias</em> ejercita el mismo bucle de agentes, la pizarra (<em>Pokédex</em>), el almacén versionado (<em>PC de Bill</em>), el bus de eventos y las comprobaciones reales. Junto con las pruebas de carga —50.000 eventos con 11 lectores concurrentes y una ventana residente de 2.048— permite refactorizar motor e interfaz sin quemar cuota.</p>
+
+        <h3>Medir el rendimiento en 3D antes de adivinar</h3>
+        <p>Las congelaciones de casi un segundo durante una misión venían de <code>three.js</code> recompilando shaders cada vez que aparecía o desaparecía una luz dinámica en los vuelos entre agentes. Dejar las luces fijas (intensidad cero de día), pausar la escena tras los modales, instanciar mobiliario, diferir la carga de <code>Office.js</code> y limitar el ritmo en reposo bajó los dibujos WebGL en reposo de <strong>45,3 a 15,1 por segundo</strong> y la memoria JS de <strong>43 a 28 MiB</strong> en las mediciones locales.</p>
+
+        <h3>No pedir a la IA lo que una herramienta hace gratis</h3>
+        <p>Separar verificación determinista (<em>Reshiram</em>), arreglo automático sin IA (<em>Xerneas</em>) e informes de entrega calculados en local (<code>entrega.md</code>) del trabajo que sí requiere criterio hace el flujo más rápido, más barato y comprobable con datos.</p>
+
+        <h3>Tratar toda salida del modelo como entrada no fiable</h3>
+        <p>El contenedor corre sin <code>root</code> y en solo lectura; <em>Registeel</em> confina cada ruta y tamaño escrito; <em>Regirock</em> corta por presupuesto, tiempo o turnos; el Markdown se sanea con DOMPurify; los conectores MCP (<em>Hoopa</em>) solo exponen herramientas de solo lectura por defecto; y el servidor escucha en <code>127.0.0.1</code> salvo que habilites acceso de red con contraseña (<em>Zamazenta</em>).</p>
+
+        <h2>En qué punto está</h2>
+        <p>El repositorio sigue siendo privado mientras se estabiliza la <strong>0.15.0</strong>, desplegable con Docker multiarquitectura (variante <code>slim</code> o completa con los CLI de Codex y Claude Code), entorno aislado de desarrollo (<code>compose.dev.yml</code>) y manifiestos de Kubernetes.</p>
+        <p>El plan de la 0.15 deja explícito lo que queda pendiente antes de cerrarla: validar todos los proveedores nuevos con cuentas reales en misiones largas, probar la imagen en ARM64 físico, hacer una auditoría completa de accesibilidad con lectores de pantalla y perfilar memoria GPU en sesiones prolongadas. Pero la prueba con Gemini Flash ya enseña la diferencia real: cuando un modelo se equivoca en un <code>printf</code> o la API se cae en mitad de una revisión, el sistema lo detecta, lo corrige o te lo dice a la cara sin perder tu trabajo.</p>
+      </div>
+
+      <nav class="article-nav" aria-label="Otros artículos">
+        <a class="article-nav-link" href="code-crawler.html">
+          <span class="article-nav-label">← ANTERIOR</span>
+          <span class="article-nav-title">El código, visto como un grafo</span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="footer-meta">
+          <button type="button" data-open-palette>Buscar</button>
+          <span aria-hidden="true">·</span>
+          <a href="../feed.xml">RSS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <p>© 2027 · Hecho con HTML, CSS y curiosidad.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

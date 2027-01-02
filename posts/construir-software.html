@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="La claridad no es una capa final: es una propiedad del sistema desde la primera decisión." />
+    <meta name="theme-color" content="#2c001e" />
+    <meta name="blog-root" content="../" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Mauro · Notas y proyectos" />
+    <meta property="og:title" content="Construir software que se entienda · Mauro" />
+    <meta property="og:description" content="La claridad no es una capa final: es una propiedad del sistema desde la primera decisión." />
+    <meta property="og:url" content="https://maufq.github.io/blog/posts/construir-software.html" />
+    <link rel="canonical" href="https://maufq.github.io/blog/posts/construir-software.html" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Mauro · Notas y proyectos" href="https://maufq.github.io/blog/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&display=swap" />
+    <title>Construir software que se entienda · Mauro</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mauro-blog-theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Navegación principal">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="nav-links">
+          <a href="../#articulos">Artículos</a>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar artículos y comandos" title="Buscar (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span class="search-trigger-label">Buscar</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
+          <button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a class="nav-button" href="../#contacto">Contacto <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido" class="article container">
+      <a class="back-link" href="../">← Todos los artículos</a>
+      <header class="article-header reveal">
+        <div class="article-meta-bar">
+          <div class="article-meta-group">
+            <p class="post-meta">08 AGO 2026 · 1 MIN</p>
+            <span class="tag-pill">Ingeniería</span>
+          </div>
+          <button type="button" class="copy-link-btn" data-copy-url>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Copiar enlace
+          </button>
+        </div>
+        <h1>Construir software que se entienda</h1>
+        <p class="article-summary">La claridad no es una capa final: es una propiedad del sistema desde la primera decisión.</p>
+      </header>
+      <div class="article-body reveal">
+        <p>El software útil no necesita ser complicado para resolver problemas complejos. Cuando el código, las pantallas y los nombres expresan una intención, el equipo puede avanzar con más confianza.</p>
+        <p>La pregunta que más ayuda no es “¿funciona?”, sino “¿alguien podrá entender por qué funciona dentro de seis meses?”. Esa pregunta cambia los límites de cada módulo y la forma de documentar una decisión.</p>
+      </div>
+
+      <nav class="article-nav" aria-label="Otros artículos">
+        <a class="article-nav-link" href="documentar-para-pensar.html">
+          <span class="article-nav-label">← ANTERIOR</span>
+          <span class="article-nav-title">Documentar para pensar mejor</span>
+        </a>
+        <a class="article-nav-link is-next" href="bienvenido.html">
+          <span class="article-nav-label">SIGUIENTE →</span>
+          <span class="article-nav-title">Bienvenido a mi nuevo blog</span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="footer-meta">
+          <button type="button" data-open-palette>Buscar</button>
+          <span aria-hidden="true">·</span>
+          <a href="../feed.xml">RSS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <p>© 2027 · Hecho con HTML, CSS y curiosidad.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
