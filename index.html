@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Notas sobre tecnología, aprendizaje y proyectos personales de Mauro." />
     <meta name="theme-color" content="#2c001e" />
+    <meta name="blog-root" content="./" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Mauro · Notas y proyectos" />
@@ -32,6 +33,8 @@
     <script src="assets/js/main.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <header class="site-header">
       <nav class="container nav" aria-label="Navegación principal">
         <a class="brand" href="./" aria-label="Inicio">
@@ -40,6 +43,14 @@
         </a>
         <div class="nav-links">
           <a href="#articulos">Artículos</a>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar artículos y comandos" title="Buscar (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span class="search-trigger-label">Buscar</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
           <button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -61,26 +72,48 @@
       </nav>
     </header>
 
-    <main>
-      <section class="hero container">
-        <div class="hero-copy reveal">
-          <p class="kicker">NOTAS PERSONALES · 2027</p>
-          <h1>Ideas para<br /><em>hacer mejor.</em></h1>
-          <p>
-            Un lugar para escribir sobre tecnología, aprendizaje y los proyectos que merecen quedarse.
-          </p>
-          <a class="primary-link" href="#articulos">Explorar artículos <span aria-hidden="true">↓</span></a>
-        </div>
-        <aside class="hero-panel reveal" aria-label="Estado actual">
-          <span class="panel-dot" aria-hidden="true"></span>
-          <p class="panel-label">AHORA</p>
-          <p class="panel-title">Aprender, construir y compartir en abierto.</p>
-          <div class="panel-footer">
-            <span>01</span>
-            <span>ESPAÑA</span>
+    <main id="contenido">
+      <div class="hero-band">
+        <section class="hero container">
+          <div class="hero-copy reveal">
+            <span class="hero-status">
+              <span class="hero-status-dot" aria-hidden="true"></span>
+              NOTAS PERSONALES · 2027
+            </span>
+            <h1>Ideas para<br /><em>hacer mejor.</em></h1>
+            <p>
+              Un lugar para escribir sobre tecnología, aprendizaje y los proyectos que merecen quedarse.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#articulos">Explorar artículos <span aria-hidden="true">↓</span></a>
+              <a class="secondary-link" href="posts/code-crawler.html">Último proyecto <span aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </aside>
-      </section>
+
+          <aside class="hero-panel reveal" aria-label="Estado actual">
+            <div class="panel-bar">
+              <span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>~/mauro/now.md</span>
+            </div>
+            <div class="panel-body">
+              <p class="panel-label">
+                <span class="panel-dot" aria-hidden="true"></span>
+                AHORA
+              </p>
+              <p class="panel-title">Aprender, construir y compartir en abierto.</p>
+              <ul class="panel-tags" aria-label="Temas principales">
+                <li>#ingeniería</li>
+                <li>#herramientas</li>
+                <li>#documentación</li>
+              </ul>
+            </div>
+            <div class="panel-footer">
+              <span>05 NOTAS · 01 PROYECTO</span>
+              <span>ESPAÑA</span>
+            </div>
+          </aside>
+        </section>
+      </div>
 
       <section id="articulos" class="container posts" aria-labelledby="posts-title">
         <div class="section-heading reveal">
@@ -88,28 +121,60 @@
             <p class="kicker">ARCHIVO</p>
             <h2 id="posts-title">Últimos artículos</h2>
           </div>
-          <span>05 NOTAS</span>
+          <span class="section-count">05 NOTAS</span>
+        </div>
+
+        <div class="filter-bar reveal" aria-label="Filtrar artículos por tema">
+          <div class="filter-pills" role="group" aria-label="Temas">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+              Todos <span>05</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="proyectos" aria-pressed="false">
+              Proyectos <span>01</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="ingenieria" aria-pressed="false">
+              Ingeniería <span>03</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="escritura" aria-pressed="false">
+              Escritura <span>02</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="foco" aria-pressed="false">
+              Foco <span>01</span>
+            </button>
+          </div>
         </div>
 
         <div class="post-grid">
-          <article class="post-card post-card-featured reveal">
+          <article class="post-card post-card-featured reveal" data-tags="proyectos ingenieria">
             <a href="posts/code-crawler.html">
               <div class="card-art card-art-graph">
                 <span>01</span>
-                <span class="featured-badge">DESTACADO</span>
+                <span class="featured-badge">DESTACADO · PROYECTO</span>
                 <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <line x1="200" y1="118" x2="112" y2="70" /><line x1="200" y1="118" x2="292" y2="62" />
-                  <line x1="200" y1="118" x2="140" y2="170" /><line x1="200" y1="118" x2="276" y2="168" />
-                  <line x1="112" y1="70" x2="58" y2="118" /><line x1="292" y1="62" x2="346" y2="104" />
-                  <line x1="276" y1="168" x2="346" y2="104" /><line x1="140" y1="170" x2="58" y2="118" />
-                  <circle cx="112" cy="70" r="9" /><circle cx="292" cy="62" r="11" />
-                  <circle cx="140" cy="170" r="8" /><circle cx="276" cy="168" r="10" />
-                  <circle cx="58" cy="118" r="6" /><circle cx="346" cy="104" r="7" />
-                  <circle class="hub" cx="200" cy="118" r="20" />
+                  <line x1="200" y1="115" x2="112" y2="68" />
+                  <line x1="200" y1="115" x2="292" y2="60" />
+                  <line x1="200" y1="115" x2="140" y2="168" />
+                  <line x1="200" y1="115" x2="276" y2="166" />
+                  <line class="inferred" x1="112" y1="68" x2="56" y2="118" />
+                  <line x1="292" y1="60" x2="346" y2="104" />
+                  <line class="inferred" x1="276" y1="166" x2="346" y2="104" />
+                  <line x1="140" y1="168" x2="56" y2="118" />
+                  <line class="inferred" x1="112" y1="68" x2="292" y2="60" />
+                  <circle cx="112" cy="68" r="9" />
+                  <circle cx="292" cy="60" r="11" />
+                  <circle cx="140" cy="168" r="8" />
+                  <circle cx="276" cy="166" r="10" />
+                  <circle cx="56" cy="118" r="6" />
+                  <circle cx="346" cy="104" r="7" />
+                  <circle class="hub-ring" cx="200" cy="115" r="30" />
+                  <circle class="hub" cx="200" cy="115" r="19" />
                 </svg>
               </div>
               <div class="card-content">
-                <p class="post-meta">10 OCT 2026 · 5 MIN</p>
+                <div class="card-meta-row">
+                  <p class="post-meta">10 OCT 2026 · 5 MIN</p>
+                  <span class="tag-pill">Proyecto</span>
+                </div>
                 <h3>El código, visto como un grafo</h3>
                 <p>Code Crawler: una herramienta local para ver qué llama a qué y qué se rompe si cambias algo.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -117,14 +182,17 @@
             </a>
           </article>
 
-          <article class="post-card reveal">
+          <article class="post-card reveal" data-tags="escritura">
             <a href="posts/bienvenido.html">
               <div class="card-art card-art-welcome">
                 <span>02</span>
                 <strong>hola<span>.</span></strong>
               </div>
               <div class="card-content">
-                <p class="post-meta">11 AGO 2026 · 1 MIN</p>
+                <div class="card-meta-row">
+                  <p class="post-meta">11 AGO 2026 · 1 MIN</p>
+                  <span class="tag-pill">Escritura</span>
+                </div>
                 <h3>Bienvenido a mi nuevo blog</h3>
                 <p>El propósito de este espacio y las ideas que quiero explorar aquí.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -132,14 +200,17 @@
             </a>
           </article>
 
-          <article class="post-card reveal">
+          <article class="post-card reveal" data-tags="ingenieria">
             <a href="posts/construir-software.html">
               <div class="card-art card-art-code">
                 <span>03</span>
                 <code>&lt;/&gt;</code>
               </div>
               <div class="card-content">
-                <p class="post-meta">08 AGO 2026 · 1 MIN</p>
+                <div class="card-meta-row">
+                  <p class="post-meta">08 AGO 2026 · 1 MIN</p>
+                  <span class="tag-pill">Ingeniería</span>
+                </div>
                 <h3>Construir software que se entienda</h3>
                 <p>La claridad como punto de partida de cualquier proyecto técnico.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -147,14 +218,17 @@
             </a>
           </article>
 
-          <article class="post-card reveal">
+          <article class="post-card reveal" data-tags="escritura ingenieria">
             <a href="posts/documentar-para-pensar.html">
               <div class="card-art card-art-notes">
                 <span>04</span>
                 <i></i><i></i><i></i>
               </div>
               <div class="card-content">
-                <p class="post-meta">03 AGO 2026 · 1 MIN</p>
+                <div class="card-meta-row">
+                  <p class="post-meta">03 AGO 2026 · 1 MIN</p>
+                  <span class="tag-pill">Escritura</span>
+                </div>
                 <h3>Documentar para pensar mejor</h3>
                 <p>Escribir no solo conserva decisiones: ayuda a tomar las siguientes.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -162,14 +236,17 @@
             </a>
           </article>
 
-          <article class="post-card reveal">
+          <article class="post-card reveal" data-tags="foco">
             <a href="posts/menos-herramientas.html">
               <div class="card-art card-art-focus">
                 <span>05</span>
                 <div></div>
               </div>
               <div class="card-content">
-                <p class="post-meta">29 JUL 2026 · 1 MIN</p>
+                <div class="card-meta-row">
+                  <p class="post-meta">29 JUL 2026 · 1 MIN</p>
+                  <span class="tag-pill">Foco</span>
+                </div>
                 <h3>Menos herramientas, más foco</h3>
                 <p>Elegir una herramienta sencilla también es una decisión de diseño.</p>
                 <span class="card-link">Leer artículo <b aria-hidden="true">→</b></span>
@@ -180,15 +257,22 @@
       </section>
 
       <section id="contacto" class="contact-section">
-        <div class="container reveal">
-          <p class="kicker">MANTENGÁMONOS EN CONTACTO</p>
-          <h2>¿Hablamos?</h2>
-          <p class="contact-copy">
-            Puedes ver mis proyectos, abrir un issue o seguir lo que voy publicando en GitHub.
-          </p>
-          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">
-            github.com/maufq <span aria-hidden="true">↗</span>
-          </a>
+        <div class="container contact-grid reveal">
+          <div>
+            <p class="kicker">MANTENGÁMONOS EN CONTACTO</p>
+            <h2>¿Hablamos?</h2>
+            <p class="contact-copy">
+              Puedes ver mis proyectos, abrir un issue o seguir las nuevas notas directamente en GitHub o mediante RSS.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-primary" href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">
+              github.com/maufq <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="contact-secondary" data-copy-rss>
+              Copiar RSS
+            </button>
+          </div>
         </div>
       </section>
     </main>
@@ -197,6 +281,8 @@
       <div class="container">
         <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
         <div class="footer-meta">
+          <button type="button" data-open-palette>Buscar</button>
+          <span aria-hidden="true">·</span>
           <a href="feed.xml">RSS</a>
           <span aria-hidden="true">·</span>
           <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">GitHub</a>
