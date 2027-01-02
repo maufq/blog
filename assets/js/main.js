@@ -10,12 +10,12 @@
 
   const ARTICLES = [
     {
-      title: "Silph Co.: un equipo de agentes en una oficina 3D",
+      title: "Silph Co. 0.15: de una oficina 3D a un estudio multiagente",
       description:
-        "Un estudio web donde varios agentes de IA planifican, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local.",
+        "Equipos elásticos bajo demanda, ocho ambientes, múltiples proveedores de IA, revisión verificable de entregas y publicación selectiva.",
       date: "02 ENE 2027",
-      readTime: "7 MIN",
-      tags: ["proyectos", "ingenieria", "sliph", "silph", "agentes", "threejs", "ia"],
+      readTime: "8 MIN",
+      tags: ["proyectos", "ingenieria", "sliph", "silph", "estudio", "0.15", "agentes", "threejs", "ia"],
       tagLabel: "Proyecto",
       path: "posts/silph-co.html",
     },

@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Silph Co. es un estudio web donde un equipo de agentes de IA coopera en tiempo real, enruta cada tarea al modelo adecuado y trabaja sobre tus repositorios en solo lectura." />
+    <meta name="description" content="Silph Co. 0.15: un estudio web multiagente con ocho ambientes, equipos bajo demanda, múltiples proveedores de IA, revisión verificable de entregas y publicación selectiva." />
     <meta name="theme-color" content="#2c001e" />
     <meta name="blog-root" content="../" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Mauro · Notas y proyectos" />
-    <meta property="og:title" content="Silph Co.: un equipo de agentes en una oficina 3D · Mauro" />
-    <meta property="og:description" content="Un estudio web donde varios agentes de IA planifican, se reparten tareas, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local." />
+    <meta property="og:title" content="Silph Co. 0.15: de una oficina 3D a un estudio multiagente · Mauro" />
+    <meta property="og:description" content="Cómo ha evolucionado Silph Co. en su versión 0.15: Estudio con ocho ambientes, equipos elásticos bajo demanda, múltiples proveedores, revisión verificable y publicación selectiva." />
     <meta property="og:url" content="https://maufq.github.io/blog/posts/silph-co.html" />
-    <meta property="og:image" content="https://maufq.github.io/blog/assets/img/silph-co/oficina.jpg" />
+    <meta property="og:image" content="https://maufq.github.io/blog/assets/img/silph-co/neon-district.png" />
     <link rel="canonical" href="https://maufq.github.io/blog/posts/silph-co.html" />
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Mauro · Notas y proyectos" href="https://maufq.github.io/blog/feed.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&display=swap" />
-    <title>Silph Co.: un equipo de agentes en una oficina 3D · Mauro</title>
+    <title>Silph Co. 0.15: de una oficina 3D a un estudio multiagente · Mauro</title>
     <script>
       (function () {
         try {
@@ -75,7 +75,7 @@
       <header class="article-header reveal">
         <div class="article-meta-bar">
           <div class="article-meta-group">
-            <p class="post-meta">02 ENE 2027 · 7 MIN</p>
+            <p class="post-meta">02 ENE 2027 · 8 MIN</p>
             <span class="tag-pill">Proyecto</span>
           </div>
           <button type="button" class="copy-link-btn" data-copy-url>
@@ -86,75 +86,86 @@
             Copiar enlace
           </button>
         </div>
-        <h1>Silph Co.: un equipo de agentes en una oficina 3D</h1>
-        <p class="article-summary">Un estudio web donde varios agentes de IA planifican, se reparten tareas, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local ni gastar de más.</p>
+        <h1>Silph Co. 0.15: de una oficina 3D a un estudio multiagente</h1>
+        <p class="article-summary">Equipos elásticos bajo demanda, ocho ambientes, múltiples proveedores de IA, revisión verificable de entregas y publicación selectiva sobre tus repositorios.</p>
       </header>
 
       <div class="article-body">
-        <p>Trabajar con un asistente de IA en una única ventana de chat funciona muy bien para una duda puntual, pero se queda corto cuando el encargo tiene varias piezas: investigar, diseñar, escribir código, revisar fallos y entregar algo coherente. Al final acabas haciendo tú de coordinador, copiando contexto entre pestañas y pagando el modelo más caro hasta para tareas mecánicas.</p>
-        <p><strong>Silph Co.</strong> nació para darle la vuelta a esa dinámica. Le das una misión en lenguaje natural —o un fichero <code>.md</code> con la especificación— y un equipo de agentes especializados la descompone en tareas con dependencias, trabaja en paralelo, comparte hallazgos, se revisa de verdad y te deja el entregable listo para inspeccionar y descargar. Todo mientras ves en directo qué está haciendo cada agente, qué modelo usa y cuánto está costando.</p>
+        <p>Trabajar con un asistente de IA en una única ventana de chat sirve muy bien para una duda puntual, pero se queda corto cuando el encargo tiene varias piezas: investigar, redactar, programar, comprobar fallos y entregar algo que puedas auditar antes de integrarlo. Al final acabas haciendo tú de coordinador y pagando el modelo más caro hasta para tareas mecánicas.</p>
+        <p><strong>Silph Co.</strong> empezó como una oficina web en 3D donde un equipo de agentes inspirados en Pokémon legendarios se repartía tareas en tiempo real. Con la llegada de la <strong>versión 0.15</strong> ha dado un salto grande: ya no es solo un santuario visual con Claude, sino un <strong>Estudio</strong> completo pensado para delegar, ejecutar, verificar y recuperar trabajo con control real sobre el coste y los resultados.</p>
 
         <figure class="article-figure reveal">
-          <img src="../assets/img/silph-co/oficina.jpg" width="3200" height="1920" alt="Santuario 3D de Silph Co. durante una misión en directo, con varios agentes trabajando, un panel de órdenes a la izquierda y el desglose de costes de Ho-Oh y ahorro de Necrozma a la derecha" />
-          <figcaption>El santuario 3D en plena misión: los agentes trabajan en paralelo mientras la columna derecha muestra tokens, coste por agente y el ahorro del enrutamiento automático.</figcaption>
+          <img src="../assets/img/silph-co/neon-district.png" width="1024" height="640" alt="Silph Co. 0.15 en el ambiente Neon District en modo noche, con los agentes operando en la escena 3D, el historial de Dialga a la izquierda y el desglose de Ho-Oh con el ahorro de Necrozma a la derecha" />
+          <figcaption>Silph Co. 0.15 en el ambiente <code>Neon District</code> (modo noche): la identidad visual y los alias de los agentes cambian en vivo mientras se mantiene el registro completo de la misión.</figcaption>
         </figure>
 
-        <h2>Qué hace</h2>
+        <h2>Del santuario al Estudio</h2>
+        <p>En versiones anteriores había una única escena 3D fija. En la 0.15 entra <strong>Estudio</strong> (accesible con <code>Ctrl+K</code>), que convierte la interfaz en un espacio de trabajo configurable sin perder la misión en curso ni sus identificadores internos:</p>
         <ul>
-          <li><strong>Cooperación real con dependencias</strong>: <em>Rayquaza</em> planifica la misión, reparte tareas entre especialistas bajo demanda y espera resultados; los agentes se escriben entre sí, anotan hallazgos en una pizarra compartida (<em>Pokédex</em>) y guardan entregables versionados en el <em>PC de Bill</em>.</li>
-          <li><strong>Revisión con bucle, no un comentario</strong>: <em>Giratina</em> revisa los entregables con <code>request_changes</code>, reabre la tarea del autor y espera la corrección. La web enseña el <em>diff</em> línea a línea entre versiones.</li>
-          <li><strong>Oficina 3D y vistas de trabajo</strong>: un santuario flotante en <code>three.js</code> con paneles de cristal plegables, respaldo automático a Plano 2D si no hay WebGL, vista Terminal, tablero Kanban, grafo de dependencias y cronología.</li>
-          <li><strong>Un modelo por tarea (Necrozma)</strong>: en lugar de usar siempre el modelo más caro, cada tarea se enruta según su complejidad (Haiku, Sonnet u Opus en Claude) y sube de nivel automáticamente si hace falta una ronda de cambios.</li>
-          <li><strong>Control humano sin bloqueos</strong>: puedes mandar órdenes o mensajes en directo, y si el encargo es ambiguo solo Rayquaza te pregunta desde la web (con tiempo límite para no quedar colgado). Lo que digas «a partir de ahora» queda guardado en <em>Regice</em> para misiones futuras.</li>
-          <li><strong>Multi-proveedor y modo simulación gratis</strong>: funciona con Claude, Claude Code, Codex, OpenAI, Gemini, OpenRouter, Ollama o cualquier servidor compatible, además de <em>Latias</em>, un cerebro de simulación completo que permite probar, demostrar y pasar tests sin clave ni coste.</li>
-        </ul>
-
-        <h2>Un bucle propio y nombres de legendarios</h2>
-        <p>En lugar de depender de un SDK cerrado de agentes, el motor (<code>silph/agent.py</code>) implementa un bucle propio sobre la API de mensajes conectado a un bus de eventos en tiempo real (<em>Raikou</em>). La interfaz web no adivina nada: reduce la secuencia de eventos con una función pura. Así el directo por WebSocket, la reconexión tras un corte (<code>?since=</code>) y la reproducción de misiones pasadas desde disco (<em>Dialga</em>) pasan exactamente por el mismo código.</p>
-        <p>El guiño a Pokémon no es solo decorativo: cada nombre fija el límite de una pieza de arquitectura. <em>Rayquaza</em> dirige desde arriba, <em>Uxie</em> investiga, <em>Regigigas</em> construye, <em>Mesprit</em> redacta, <em>Giratina</em> revisa buscando el reverso, <em>Azelf</em> ordena hitos, <em>Mewtwo</em> calcula métricas y <em>Cobalion</em> vigila seguridad y cumplimiento. Fuera del equipo, <em>Registeel</em> confina rutas y tamaños de escritura, <em>Regirock</em> corta la misión si se supera presupuesto o tiempo, y <em>Ho-Oh</em> lleva la cuenta de tokens y dólares.</p>
-        <p>Un detalle práctico: las fichas del equipo viven en <code>team/</code> en formato Markdown con <em>frontmatter</em>, idéntico al de los subagentes de Claude Code. Se pueden versionar, leer en un minuto o ampliar con equipos propios y plugins sin tocar el núcleo.</p>
-
-        <figure class="article-figure reveal">
-          <img src="../assets/img/silph-co/cronologia.jpg" width="3200" height="1920" loading="lazy" alt="Cronología de tareas en Silph Co. diferenciando por color el modelo asignado a cada tarea (Haiku, Sonnet y Opus) junto al detalle de entregas" />
-          <figcaption>Cronología en vivo: Necrozma asigna Haiku, Sonnet u Opus a cada tarea según su complejidad y muestra en paralelo cuándo trabajó cada especialista.</figcaption>
-        </figure>
-
-        <h2>Trabajar sobre tus repositorios sin romper nada</h2>
-        <p>Una de las partes más útiles de Silph Co. es poder apuntarlo a tus propios repositorios de código. El riesgo evidente de dejar a varios modelos tocar una carpeta local es mezclar cambios a medio hacer, leer un <code>.env</code> por accidente o romper la rama en la que estás trabajando.</p>
-        <p>La solución reparte el trabajo en tres piezas con responsabilidades muy claras:</p>
-        <ul>
-          <li><strong>Palkia (aislamiento de repos)</strong>: la carpeta de repositorios del host se monta en solo lectura. Para cada misión, Palkia clona únicamente lo confirmado en la rama actual dentro del almacén de la misión (sin <em>hooks</em> ni cambios sin confirmar). Al terminar —incluso si se cancela— deja una rama <code>silph/&lt;misión&gt;</code> servida por HTTP con un token propio: un único <code>git fetch</code> la trae a tu repositorio sin tocar tu copia de trabajo.</li>
-          <li><strong>Reshiram (comprobaciones reales, sin ejecutar)</strong>: antes de la verificación final, cada fichero generado pasa por herramientas estáticas reales —compilación de Python sin ejecución, <code>bash -n</code>, ShellCheck, <code>terraform fmt</code>, TFLint, <code>ruff</code> y validadores de YAML, JSON o GitLab CI. Nunca se ejecuta el código producido por un modelo junto a los secretos del servidor.</li>
-          <li><strong>Xerneas (salud y arreglo sin IA)</strong>: puntúa de 0 a 100 el estado de tus repositorios en segundos y a coste cero usando Reshiram sobre <code>git archive</code>. Lo que las herramientas ya saben corregir solas (formato de Terraform o parches de ShellCheck) se aplica como arreglo instantáneo sin llamar a ningún modelo; solo lo que requiere criterio pasa al equipo de agentes.</li>
+          <li><strong>Ocho ambientes intercambiables en caliente</strong>: <em>Silph Classic</em>, <em>Orbital</em>, <em>Arcana</em>, <em>Neon District</em>, <em>Corporate</em>, <em>Voxel World</em>, <em>Cat Café</em> y <em>Terminal</em>. Cada uno cambia la paleta, el escenario y hasta los alias del equipo (de <em>Rayquaza</em> a <em>Nexo</em>, <em>Archimago</em> o <em>Moka</em>), con perfiles exportables en JSON para llevarte tus preferencias a otro navegador.</li>
+          <li><strong>Cinco vistas centrales</strong>: además de la <em>Escena</em> 3D (y el respaldo en <em>Plano 2D</em> sin WebGL), puedes cambiar en un clic a <strong>Kanban</strong>, <strong>Grafo de dependencias</strong>, <strong>Cronología</strong> o <strong>Terminal</strong> para centrarte en bloqueos, colas o resultados.</li>
+          <li><strong>Paneles a medida y carga diferida</strong>: columnas plegables y redimensionables con ratón o teclado, actividad compacta virtualizada y división del paquete web para que <code>three.js</code> (~1,31 MB frente a los 510 kB iniciales) solo se cargue cuando abres una vista 3D.</li>
         </ul>
 
         <figure class="article-figure reveal">
-          <img src="../assets/img/silph-co/rama.jpg" width="3200" height="1920" loading="lazy" alt="Modal de misión cumplida sobre el repositorio api-pagos mostrando verificación de Giratina, comprobaciones de Reshiram y comando git fetch para traer la rama" />
-          <figcaption>Entrega sobre un repositorio real: verificación de Giratina, comprobaciones estáticas de Reshiram y comando listo para traer la rama o descargar el parche.</figcaption>
+          <img src="../assets/img/silph-co/estudio.png" width="1024" height="640" loading="lazy" alt="Panel Estudio de Silph Co. 0.15 mostrando los ocho ambientes con miniaturas SVG, las vistas centrales (Escena, Kanban, Grafo, Cronología, Terminal) y el buscador superior" />
+          <figcaption>El panel <em>Estudio</em> en la 0.15: buscador global, ocho ambientes, vistas de trabajo y controles de calidad gráfica, iluminación y accesibilidad.</figcaption>
         </figure>
+
+        <h2>Equipos bajo demanda y ecosistema multi-proveedor</h2>
+        <p>El catálogo ha crecido hasta <strong>15 agentes</strong> en <code>team/</code> (en formato Markdown con <em>frontmatter</em>, compatible con los subagentes de Claude Code): los nueve legendarios originales —con <em>Rayquaza</em> dirigiendo y <em>Giratina</em> revisando con bucles reales de <code>request_changes</code>—, tres expertos DevOps (<em>Tornadus</em> en AWS, <em>Groudon</em> en Terraform y <em>Heatran</em> en Jenkins) y tres juniors (<em>Bulbasaur</em>, <em>Charmander</em> y <em>Squirtle</em>) acotados siempre al nivel ligero.</p>
+        <p>La gran diferencia en la 0.15 es cómo se activan y cómo se conectan a los modelos:</p>
+        <ul>
+          <li><strong>Misiones elásticas y apoyos temporales</strong>: en lugar de arrancar con toda la plantilla fija, la misión empieza con dirección y activa a cada especialista cuando recibe su primera tarea. En misiones reales, los agentes habilitados pueden pedir <strong>apoyos temporales</strong> acotados (de 0 a 4 por misión, con un subconjunto de herramientas y sin poder crear nuevos apoyos), regulados por perfiles de recursos (<em>Ahorro</em>, <em>Equilibrio</em>, <em>Intensivo</em>) y un semáforo de concurrencia de 1 a 16 inferencias simultáneas.</li>
+          <li><strong>Múltiples proveedores de IA</strong>: además de <strong>Claude API</strong> y <strong>Claude Code</strong> (integrado en la imagen Docker para usar tu propio plan), la 0.15 añade <strong>ChatGPT vía Codex</strong> (flujo de código de dispositivo), <strong>OpenAI API</strong>, <strong>Google Gemini</strong> (<code>gemini-3.5-flash-lite</code> por API key u OAuth), <strong>OpenRouter</strong> (PKCE), <strong>Mistral</strong>, <strong>Groq</strong>, <strong>DeepSeek</strong>, <strong>xAI</strong>, <strong>Ollama</strong> y cualquier servidor compatible con Chat Completions.</li>
+          <li><strong>Control de coste por tarea y respaldo</strong>: <em>Necrozma</em> enruta cada tarea según su complejidad y <em>Ho-Oh</em> contabiliza tokens y coste por agente y tarea. Puedes asignar proveedor por agente, activar selección económica en tareas sencillas entre destinos autorizados, definir respaldo automático ante errores 429 o 5xx, compactar contexto antiguo (<code>SILPH_CONTEXT_CHARS</code>), fijar topes diarios/mensuales UTC y contrastar el registro local contra tu factura en <strong>Operaciones</strong>.</li>
+          <li><strong>Modo Latias como ciudadano de primera</strong>: la simulación gratuita sin credenciales usa exactamente el mismo bucle, bus de eventos (<em>Raikou</em>), herramientas y cálculo estimado de costes que los motores reales.</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/grafo.png" width="1024" height="640" loading="lazy" alt="Vista Grafo de Silph Co. 0.15 mostrando las dependencias entre las tareas T1 a T11, el panel de Dialga a la izquierda y el desglose de Ho-Oh con el 42 por ciento de ahorro de Necrozma a la derecha" />
+          <figcaption>Vista <em>Grafo</em> de una misión elástica: cada fila muestra qué tareas desbloquean a cuáles, mientras Ho-Oh detalla tokens, caché leída y el ahorro de Necrozma frente a hacerlo todo en Opus.</figcaption>
+        </figure>
+
+        <h2>Del encargo a una entrega verificable</h2>
+        <p>El hilo conductor de la 0.15 es que el resultado de una misión no sea un texto opaco que te toca revisar a ciegas, sino una entrega trazable y comprobable:</p>
+        <ul>
+          <li><strong>Requisitos literales obligatorios</strong>: puedes definir hasta 12 textos obligatorios (como «Presupuesto» o «Plan de reversión»), reutilizables en plantillas (<em>Mew</em>) y misiones programadas (<em>Celebi</em>). Si falta alguno al cerrar, Silph pide una corrección antes de la verificación final.</li>
+          <li><strong>Revisión comparativa y borradores de corrección</strong>: al continuar una misión, compara cada comprobación por ruta y herramienta frente a la anterior para distinguir <em>regresiones</em>, <em>correcciones</em> y pruebas <em>pendientes</em>. El botón <em>Preparar correcciones</em> genera un borrador editable sin lanzar ninguna inferencia hasta que lo confirmes.</li>
+          <li><strong>Descarga flexible e informe local</strong>: desde el resultado y desde el visor puedes descargar <strong>archivos individuales</strong>, el <strong>Informe <code>.md</code></strong> (<code>entrega.md</code>, calculado localmente sin gastar tokens, con rama, cambios, comprobaciones y consumo por tarea, agente, proveedor y modelo) o el <strong><code>.zip</code> completo</strong> servido por bloques.</li>
+          <li><strong>Repositorios seguros y publicación selectiva</strong>: <em>Palkia</em> trabaja sobre una copia en solo lectura y deja una rama <code>silph/&lt;misión&gt;</code>; <em>Reshiram</em> valida con herramientas estáticas reales sin ejecutar código (<code>ruff</code>, <code>bash -n</code>, ShellCheck, <code>terraform fmt</code>, TFLint, YAML/JSON/GitLab CI); <em>Xerneas</em> mide la salud de tus repos de 0 a 100 y aplica arreglos instantáneos sin IA. Y si solo apruebas una parte, <code>python -m silph.publish</code> valida el parche seleccionado contra el árbol Git, crea una rama <code>aprobada/…</code> (con firma opcional) y puede subirla o abrir un PR en borrador.</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/entregables.png" width="1024" height="876" loading="lazy" alt="Modal de revisión de entrega en Silph Co. 0.15 mostrando el veredicto de Giratina, 5 de 5 comprobaciones de Reshiram, botones de descarga individual para los 16 archivos, ZIP completo e Informe en Markdown" />
+          <figcaption>Cierre y revisión de entrega en la 0.15: verificación de Giratina, comprobaciones estáticas de Reshiram, descarga individual por archivo e <code>Informe .md</code> sin llamadas extra al modelo.</figcaption>
+        </figure>
+
+        <h2>Biblioteca, recuperación y operación</h2>
+        <p>Más allá de lanzar misiones sueltas, la 0.15 cierra el ciclo de uso continuado:</p>
+        <ul>
+          <li><strong>Biblioteca con búsqueda FTS5</strong>: desde <code>Ctrl+K</code> buscas dentro del texto de entregas finalizadas mediante índices SQLite FTS5 por misión, junto a una bandeja persistente de incidencias.</li>
+          <li><strong>Recuperación tras interrupciones</strong>: si una misión se corta, puedes preparar un borrador editable con las tareas pendientes enlazando los ficheros previos en <code>anterior/</code> sin repetir lo que ya salió bien.</li>
+          <li><strong>Operaciones con GitHub, copias y mantenimiento offline</strong>: el panel de Operaciones permite consultar ramas, commits, incidencias y ejecuciones de Actions (en solo lectura) para preparar una misión desde un <em>issue</em>; <code>silph.backup</code> exporta y restaura copias portables <code>silph-v1</code>; y <code>silph.maintenance</code> permite comprobar, migrar esquemas antiguos y archivar misiones sin conexión.</li>
+        </ul>
 
         <h2>Lo que aprendí por el camino</h2>
 
         <h3>Simular de verdad cambia cómo construyes</h3>
-        <p><em>Latias</em> no es un <em>mock</em> barato pegado a los tests: usa la misma orquestación, las mismas herramientas, el mismo bus de eventos y hasta el mismo recuento estimado de tokens que Claude. Genera entregables distintos según el dominio —código con un fallo intencionado en la versión 1 que Giratina detecta y la versión 2 corrige— y los tests ejecutan ese código para verificarlo. Eso ha permitido probar toda la interfaz, los flujos de revisión y el modo demostración sin gastar cuota.</p>
+        <p><em>Latias</em> no es un <em>mock</em> superficial: ejercita el mismo bucle de agentes, la pizarra (<em>Pokédex</em>), el almacén versionado (<em>PC de Bill</em>), el bus de eventos y las comprobaciones reales. Junto con las pruebas de carga —que validan 50.000 eventos con 11 lectores concurrentes y una ventana residente de 2.048— permite refactorizar el motor y la interfaz con red de seguridad y sin quemar cuota.</p>
 
-        <h3>En 3D, los tirones casi siempre vienen de recompilar materiales</h3>
-        <p>Durante una misión el santuario 3D daba pequeños congelamientos de casi un segundo. Al perfilar la CPU, el tiempo se iba entero en <code>three.js</code> recompilando programas de shader cada vez que cambiaba el número de luces activas: cada mensaje o tarea volando entre agentes llevaba su propia luz. Dejar las luces fijas (a intensidad cero de día), limitar los redibujos en reposo (de 45 a 15 por segundo en pruebas locales), medir FPS sobre GPU real y congelar la escena cuando hay un modal abierto devolvió la fluidez y bajó el consumo.</p>
+        <h3>Medir el rendimiento en 3D antes de adivinar</h3>
+        <p>Durante una misión el escenario 3D sufría congelamientos de entre 0,8 y 1,3 segundos. Al perfilar la CPU, el tiempo se iba en <code>three.js</code> recompilando materiales cada vez que aparecía o desaparecía una luz dinámica en los vuelos entre agentes. Dejar las luces fijas (intensidad cero de día), pausar la escena tras los modales, instanciar mobiliario, separar la carga de <code>Office.js</code> y limitar el ritmo en reposo bajó los dibujos WebGL de <strong>45,3 a 15,1 por segundo</strong> en reposo y la memoria JavaScript de <strong>43 a 28 MiB</strong> en las mediciones locales.</p>
 
         <h3>No pedir a la IA lo que una herramienta hace gratis</h3>
-        <p>Cuando separas verificación determinista (Reshiram) y arreglos mecánicos (Xerneas) del trabajo que sí necesita razonamiento, el sistema se vuelve más rápido, más barato y mucho más fiable. Pedirle a un modelo que arregle un fallo concreto señalado por ShellCheck o TFLint funciona infinitamente mejor que pedirle «revisa este repositorio» a ciegas.</p>
+        <p>Separar verificación determinista (<em>Reshiram</em>), arreglo automático sin IA (<em>Xerneas</em>) e informes de consumo calculados en local del trabajo que sí requiere criterio abarata cada misión y evita alucinaciones en lo que ya es comprobable en milisegundos.</p>
 
         <h3>Tratar toda salida del modelo como entrada no fiable</h3>
-        <p>Aunque el contenedor corre sin <code>root</code> y con sistema de ficheros en solo lectura, cada ruta que escribe un agente pasa por <em>Registeel</em> (sin <code>..</code>, sin rutas absolutas ni acceso a <code>.git</code>), el Markdown se sanea en el navegador con DOMPurify, los conectores MCP (<em>Hoopa</em>) solo exponen herramientas de lectura por defecto y el servidor escucha únicamente en <code>127.0.0.1</code> salvo que habilites acceso de red con contraseña (<em>Zamazenta</em>).</p>
-
-        <figure class="article-figure reveal">
-          <img src="../assets/img/silph-co/noche.jpg" width="3200" height="1920" loading="lazy" alt="Santuario 3D de Silph Co. en modo noche al completar una misión, con los agentes reunidos en el altar central, el panel de indicaciones de Regice y el historial de Dialga" />
-          <figcaption>Modo noche al cerrar una misión: el equipo se reúne en el altar central mientras Regice conserva tus indicaciones permanentes y Dialga guarda el historial reproducible.</figcaption>
-        </figure>
+        <p>El contenedor corre sin <code>root</code> y con sistema de ficheros en solo lectura; <em>Registeel</em> confina cada ruta y tamaño escrito; <em>Regirock</em> impone límites de tiempo, turnos y gasto; el Markdown se sanea con DOMPurify; los conectores MCP (<em>Hoopa</em>) solo exponen herramientas de solo lectura por defecto; y el servidor escucha en <code>127.0.0.1</code> salvo que habilites acceso de red con contraseña (<em>Zamazenta</em>, con <code>scrypt</code> y cookies HMAC <code>HttpOnly</code>).</p>
 
         <h2>En qué punto está</h2>
-        <p>El repositorio sigue siendo privado por ahora, pero ya empaqueta todo en una imagen Docker multiarquitectura (y manifiestos para Kubernetes), con interfaz instalable, copias de seguridad portables, búsqueda indexada con SQLite FTS5 sobre entregas pasadas, banco de pruebas para comparar modelos y una batería de pruebas de extremo a extremo sobre navegador real —de donde salen las propias capturas de este artículo.</p>
-        <p>También tiene límites claros que conviene tener presentes: el control de presupuesto local es orientativo frente a la factura final de cada proveedor, las comprobaciones estáticas no sustituyen a ejecutar la suite completa de tests en CI y el consumo de GPU en sesiones 3D muy largas sigue en observación. Aun así, ya cumple el objetivo con el que empezó: convertir el trabajo con agentes en algo observable, verificable y bajo control.</p>
+        <p>El repositorio sigue siendo privado mientras se estabiliza la <strong>0.15.0</strong>, desplegable con Docker multiarquitectura (variante <code>slim</code> o completa con CLI de Codex y Claude Code), proyecto aislado de desarrollo (<code>compose.dev.yml</code>) y manifiestos de Kubernetes.</p>
+        <p>El propio plan de la 0.15 deja explícito lo que queda por validar antes de cerrarla: pruebas de extremo a extremo con cuentas reales de todos los proveedores nuevos, validación en hardware ARM64 físico, auditoría formal de accesibilidad con lectores de pantalla y medición de memoria GPU en sesiones prolongadas. Pero la dirección ya es clara: pasar de «hablar con un chat» a operar un estudio multiagente observable, reproducible y bajo control.</p>
       </div>
 
       <nav class="article-nav" aria-label="Otros artículos">

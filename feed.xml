@@ -9,11 +9,11 @@
     <atom:link href="https://maufq.github.io/blog/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
-      <title>Silph Co.: un equipo de agentes en una oficina 3D</title>
+      <title>Silph Co. 0.15: de una oficina 3D a un estudio multiagente</title>
       <link>https://maufq.github.io/blog/posts/silph-co.html</link>
       <guid>https://maufq.github.io/blog/posts/silph-co.html</guid>
-      <pubDate>Sat, 02 Jan 2027 04:00:00 +0100</pubDate>
-      <description>Un estudio web donde varios agentes de IA planifican, se reparten tareas, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local ni gastar de más.</description>
+      <pubDate>Sat, 02 Jan 2027 04:10:00 +0100</pubDate>
+      <description>Cómo ha evolucionado Silph Co. en su versión 0.15: Estudio con ocho ambientes, equipos elásticos bajo demanda, múltiples proveedores de IA, revisión verificable de entregas y publicación selectiva.</description>
     </item>
 
     <item>
