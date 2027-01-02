@@ -843,6 +843,80 @@ h2 {
   z-index: 2;
 }
 
+.card-art-silph {
+  background:
+    radial-gradient(260px circle at 52% 48%, rgba(233, 84, 32, 0.28), transparent 64%),
+    radial-gradient(240px circle at 24% 25%, rgba(145, 92, 230, 0.22), transparent 62%),
+    linear-gradient(145deg, #1b0f2d 0%, #11091c 100%);
+  color: var(--white);
+}
+
+.card-art-silph::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.45;
+  content: "";
+}
+
+.card-art-silph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-art-silph .iso-floor {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.4;
+}
+
+.card-art-silph .iso-grid {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+}
+
+.card-art-silph .iso-link {
+  stroke: rgba(255, 168, 134, 0.55);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+
+.card-art-silph .iso-pillar {
+  fill: url(#silphPillarGrad);
+  transition: opacity 280ms ease;
+}
+
+.card-art-silph .iso-altar {
+  fill: none;
+  stroke: var(--ubuntu);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms ease;
+}
+
+.card-art-silph .iso-agent {
+  fill: var(--white);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 300ms ease;
+}
+
+.card-art-silph .iso-agent.is-leader {
+  fill: var(--ubuntu);
+}
+
+.post-card:hover .card-art-silph .iso-altar {
+  transform: scale(1.16);
+}
+
+.post-card:hover .card-art-silph .iso-agent {
+  transform: translateY(-4px) scale(1.18);
+}
+
 .card-art-graph {
   background:
     radial-gradient(280px circle at 50% 52%, rgba(233, 84, 32, 0.22), transparent 68%),

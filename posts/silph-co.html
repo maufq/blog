@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Silph Co. es un estudio web donde un equipo de agentes de IA coopera en tiempo real, enruta cada tarea al modelo adecuado y trabaja sobre tus repositorios en solo lectura." />
+    <meta name="theme-color" content="#2c001e" />
+    <meta name="blog-root" content="../" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Mauro · Notas y proyectos" />
+    <meta property="og:title" content="Silph Co.: un equipo de agentes en una oficina 3D · Mauro" />
+    <meta property="og:description" content="Un estudio web donde varios agentes de IA planifican, se reparten tareas, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local." />
+    <meta property="og:url" content="https://maufq.github.io/blog/posts/silph-co.html" />
+    <meta property="og:image" content="https://maufq.github.io/blog/assets/img/silph-co/oficina.jpg" />
+    <link rel="canonical" href="https://maufq.github.io/blog/posts/silph-co.html" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Mauro · Notas y proyectos" href="https://maufq.github.io/blog/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Ubuntu+Mono:wght@400;700&display=swap" />
+    <title>Silph Co.: un equipo de agentes en una oficina 3D · Mauro</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mauro-blog-theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Navegación principal">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="nav-links">
+          <a href="../#articulos">Artículos</a>
+          <button type="button" class="search-trigger" data-open-palette aria-label="Buscar artículos y comandos" title="Buscar (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span class="search-trigger-label">Buscar</span>
+            <kbd aria-hidden="true">⌘K</kbd>
+          </button>
+          <button type="button" class="theme-toggle" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a class="nav-button" href="../#contacto">Contacto <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido" class="article container">
+      <a class="back-link" href="../">← Todos los artículos</a>
+      <header class="article-header reveal">
+        <div class="article-meta-bar">
+          <div class="article-meta-group">
+            <p class="post-meta">02 ENE 2027 · 7 MIN</p>
+            <span class="tag-pill">Proyecto</span>
+          </div>
+          <button type="button" class="copy-link-btn" data-copy-url>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Copiar enlace
+          </button>
+        </div>
+        <h1>Silph Co.: un equipo de agentes en una oficina 3D</h1>
+        <p class="article-summary">Un estudio web donde varios agentes de IA planifican, se reparten tareas, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local ni gastar de más.</p>
+      </header>
+
+      <div class="article-body">
+        <p>Trabajar con un asistente de IA en una única ventana de chat funciona muy bien para una duda puntual, pero se queda corto cuando el encargo tiene varias piezas: investigar, diseñar, escribir código, revisar fallos y entregar algo coherente. Al final acabas haciendo tú de coordinador, copiando contexto entre pestañas y pagando el modelo más caro hasta para tareas mecánicas.</p>
+        <p><strong>Silph Co.</strong> nació para darle la vuelta a esa dinámica. Le das una misión en lenguaje natural —o un fichero <code>.md</code> con la especificación— y un equipo de agentes especializados la descompone en tareas con dependencias, trabaja en paralelo, comparte hallazgos, se revisa de verdad y te deja el entregable listo para inspeccionar y descargar. Todo mientras ves en directo qué está haciendo cada agente, qué modelo usa y cuánto está costando.</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/oficina.jpg" width="3200" height="1920" alt="Santuario 3D de Silph Co. durante una misión en directo, con varios agentes trabajando, un panel de órdenes a la izquierda y el desglose de costes de Ho-Oh y ahorro de Necrozma a la derecha" />
+          <figcaption>El santuario 3D en plena misión: los agentes trabajan en paralelo mientras la columna derecha muestra tokens, coste por agente y el ahorro del enrutamiento automático.</figcaption>
+        </figure>
+
+        <h2>Qué hace</h2>
+        <ul>
+          <li><strong>Cooperación real con dependencias</strong>: <em>Rayquaza</em> planifica la misión, reparte tareas entre especialistas bajo demanda y espera resultados; los agentes se escriben entre sí, anotan hallazgos en una pizarra compartida (<em>Pokédex</em>) y guardan entregables versionados en el <em>PC de Bill</em>.</li>
+          <li><strong>Revisión con bucle, no un comentario</strong>: <em>Giratina</em> revisa los entregables con <code>request_changes</code>, reabre la tarea del autor y espera la corrección. La web enseña el <em>diff</em> línea a línea entre versiones.</li>
+          <li><strong>Oficina 3D y vistas de trabajo</strong>: un santuario flotante en <code>three.js</code> con paneles de cristal plegables, respaldo automático a Plano 2D si no hay WebGL, vista Terminal, tablero Kanban, grafo de dependencias y cronología.</li>
+          <li><strong>Un modelo por tarea (Necrozma)</strong>: en lugar de usar siempre el modelo más caro, cada tarea se enruta según su complejidad (Haiku, Sonnet u Opus en Claude) y sube de nivel automáticamente si hace falta una ronda de cambios.</li>
+          <li><strong>Control humano sin bloqueos</strong>: puedes mandar órdenes o mensajes en directo, y si el encargo es ambiguo solo Rayquaza te pregunta desde la web (con tiempo límite para no quedar colgado). Lo que digas «a partir de ahora» queda guardado en <em>Regice</em> para misiones futuras.</li>
+          <li><strong>Multi-proveedor y modo simulación gratis</strong>: funciona con Claude, Claude Code, Codex, OpenAI, Gemini, OpenRouter, Ollama o cualquier servidor compatible, además de <em>Latias</em>, un cerebro de simulación completo que permite probar, demostrar y pasar tests sin clave ni coste.</li>
+        </ul>
+
+        <h2>Un bucle propio y nombres de legendarios</h2>
+        <p>En lugar de depender de un SDK cerrado de agentes, el motor (<code>silph/agent.py</code>) implementa un bucle propio sobre la API de mensajes conectado a un bus de eventos en tiempo real (<em>Raikou</em>). La interfaz web no adivina nada: reduce la secuencia de eventos con una función pura. Así el directo por WebSocket, la reconexión tras un corte (<code>?since=</code>) y la reproducción de misiones pasadas desde disco (<em>Dialga</em>) pasan exactamente por el mismo código.</p>
+        <p>El guiño a Pokémon no es solo decorativo: cada nombre fija el límite de una pieza de arquitectura. <em>Rayquaza</em> dirige desde arriba, <em>Uxie</em> investiga, <em>Regigigas</em> construye, <em>Mesprit</em> redacta, <em>Giratina</em> revisa buscando el reverso, <em>Azelf</em> ordena hitos, <em>Mewtwo</em> calcula métricas y <em>Cobalion</em> vigila seguridad y cumplimiento. Fuera del equipo, <em>Registeel</em> confina rutas y tamaños de escritura, <em>Regirock</em> corta la misión si se supera presupuesto o tiempo, y <em>Ho-Oh</em> lleva la cuenta de tokens y dólares.</p>
+        <p>Un detalle práctico: las fichas del equipo viven en <code>team/</code> en formato Markdown con <em>frontmatter</em>, idéntico al de los subagentes de Claude Code. Se pueden versionar, leer en un minuto o ampliar con equipos propios y plugins sin tocar el núcleo.</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/cronologia.jpg" width="3200" height="1920" loading="lazy" alt="Cronología de tareas en Silph Co. diferenciando por color el modelo asignado a cada tarea (Haiku, Sonnet y Opus) junto al detalle de entregas" />
+          <figcaption>Cronología en vivo: Necrozma asigna Haiku, Sonnet u Opus a cada tarea según su complejidad y muestra en paralelo cuándo trabajó cada especialista.</figcaption>
+        </figure>
+
+        <h2>Trabajar sobre tus repositorios sin romper nada</h2>
+        <p>Una de las partes más útiles de Silph Co. es poder apuntarlo a tus propios repositorios de código. El riesgo evidente de dejar a varios modelos tocar una carpeta local es mezclar cambios a medio hacer, leer un <code>.env</code> por accidente o romper la rama en la que estás trabajando.</p>
+        <p>La solución reparte el trabajo en tres piezas con responsabilidades muy claras:</p>
+        <ul>
+          <li><strong>Palkia (aislamiento de repos)</strong>: la carpeta de repositorios del host se monta en solo lectura. Para cada misión, Palkia clona únicamente lo confirmado en la rama actual dentro del almacén de la misión (sin <em>hooks</em> ni cambios sin confirmar). Al terminar —incluso si se cancela— deja una rama <code>silph/&lt;misión&gt;</code> servida por HTTP con un token propio: un único <code>git fetch</code> la trae a tu repositorio sin tocar tu copia de trabajo.</li>
+          <li><strong>Reshiram (comprobaciones reales, sin ejecutar)</strong>: antes de la verificación final, cada fichero generado pasa por herramientas estáticas reales —compilación de Python sin ejecución, <code>bash -n</code>, ShellCheck, <code>terraform fmt</code>, TFLint, <code>ruff</code> y validadores de YAML, JSON o GitLab CI. Nunca se ejecuta el código producido por un modelo junto a los secretos del servidor.</li>
+          <li><strong>Xerneas (salud y arreglo sin IA)</strong>: puntúa de 0 a 100 el estado de tus repositorios en segundos y a coste cero usando Reshiram sobre <code>git archive</code>. Lo que las herramientas ya saben corregir solas (formato de Terraform o parches de ShellCheck) se aplica como arreglo instantáneo sin llamar a ningún modelo; solo lo que requiere criterio pasa al equipo de agentes.</li>
+        </ul>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/rama.jpg" width="3200" height="1920" loading="lazy" alt="Modal de misión cumplida sobre el repositorio api-pagos mostrando verificación de Giratina, comprobaciones de Reshiram y comando git fetch para traer la rama" />
+          <figcaption>Entrega sobre un repositorio real: verificación de Giratina, comprobaciones estáticas de Reshiram y comando listo para traer la rama o descargar el parche.</figcaption>
+        </figure>
+
+        <h2>Lo que aprendí por el camino</h2>
+
+        <h3>Simular de verdad cambia cómo construyes</h3>
+        <p><em>Latias</em> no es un <em>mock</em> barato pegado a los tests: usa la misma orquestación, las mismas herramientas, el mismo bus de eventos y hasta el mismo recuento estimado de tokens que Claude. Genera entregables distintos según el dominio —código con un fallo intencionado en la versión 1 que Giratina detecta y la versión 2 corrige— y los tests ejecutan ese código para verificarlo. Eso ha permitido probar toda la interfaz, los flujos de revisión y el modo demostración sin gastar cuota.</p>
+
+        <h3>En 3D, los tirones casi siempre vienen de recompilar materiales</h3>
+        <p>Durante una misión el santuario 3D daba pequeños congelamientos de casi un segundo. Al perfilar la CPU, el tiempo se iba entero en <code>three.js</code> recompilando programas de shader cada vez que cambiaba el número de luces activas: cada mensaje o tarea volando entre agentes llevaba su propia luz. Dejar las luces fijas (a intensidad cero de día), limitar los redibujos en reposo (de 45 a 15 por segundo en pruebas locales), medir FPS sobre GPU real y congelar la escena cuando hay un modal abierto devolvió la fluidez y bajó el consumo.</p>
+
+        <h3>No pedir a la IA lo que una herramienta hace gratis</h3>
+        <p>Cuando separas verificación determinista (Reshiram) y arreglos mecánicos (Xerneas) del trabajo que sí necesita razonamiento, el sistema se vuelve más rápido, más barato y mucho más fiable. Pedirle a un modelo que arregle un fallo concreto señalado por ShellCheck o TFLint funciona infinitamente mejor que pedirle «revisa este repositorio» a ciegas.</p>
+
+        <h3>Tratar toda salida del modelo como entrada no fiable</h3>
+        <p>Aunque el contenedor corre sin <code>root</code> y con sistema de ficheros en solo lectura, cada ruta que escribe un agente pasa por <em>Registeel</em> (sin <code>..</code>, sin rutas absolutas ni acceso a <code>.git</code>), el Markdown se sanea en el navegador con DOMPurify, los conectores MCP (<em>Hoopa</em>) solo exponen herramientas de lectura por defecto y el servidor escucha únicamente en <code>127.0.0.1</code> salvo que habilites acceso de red con contraseña (<em>Zamazenta</em>).</p>
+
+        <figure class="article-figure reveal">
+          <img src="../assets/img/silph-co/noche.jpg" width="3200" height="1920" loading="lazy" alt="Santuario 3D de Silph Co. en modo noche al completar una misión, con los agentes reunidos en el altar central, el panel de indicaciones de Regice y el historial de Dialga" />
+          <figcaption>Modo noche al cerrar una misión: el equipo se reúne en el altar central mientras Regice conserva tus indicaciones permanentes y Dialga guarda el historial reproducible.</figcaption>
+        </figure>
+
+        <h2>En qué punto está</h2>
+        <p>El repositorio sigue siendo privado por ahora, pero ya empaqueta todo en una imagen Docker multiarquitectura (y manifiestos para Kubernetes), con interfaz instalable, copias de seguridad portables, búsqueda indexada con SQLite FTS5 sobre entregas pasadas, banco de pruebas para comparar modelos y una batería de pruebas de extremo a extremo sobre navegador real —de donde salen las propias capturas de este artículo.</p>
+        <p>También tiene límites claros que conviene tener presentes: el control de presupuesto local es orientativo frente a la factura final de cada proveedor, las comprobaciones estáticas no sustituyen a ejecutar la suite completa de tests en CI y el consumo de GPU en sesiones 3D muy largas sigue en observación. Aun así, ya cumple el objetivo con el que empezó: convertir el trabajo con agentes en algo observable, verificable y bajo control.</p>
+      </div>
+
+      <nav class="article-nav" aria-label="Otros artículos">
+        <a class="article-nav-link" href="code-crawler.html">
+          <span class="article-nav-label">← ANTERIOR</span>
+          <span class="article-nav-title">El código, visto como un grafo</span>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">m</span><span>Mauro</span></a>
+        <div class="footer-meta">
+          <button type="button" data-open-palette>Buscar</button>
+          <span aria-hidden="true">·</span>
+          <a href="../feed.xml">RSS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/maufq" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <p>© 2027 · Hecho con HTML, CSS y curiosidad.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

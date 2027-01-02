@@ -10,6 +10,16 @@
 
   const ARTICLES = [
     {
+      title: "Silph Co.: un equipo de agentes en una oficina 3D",
+      description:
+        "Un estudio web donde varios agentes de IA planifican, se revisan entre sí y trabajan sobre tus repositorios sin tocar tu copia local.",
+      date: "02 ENE 2027",
+      readTime: "7 MIN",
+      tags: ["proyectos", "ingenieria", "sliph", "silph", "agentes", "threejs", "ia"],
+      tagLabel: "Proyecto",
+      path: "posts/silph-co.html",
+    },
+    {
       title: "El código, visto como un grafo",
       description:
         "Code Crawler: herramienta local para ver qué llama a qué, qué se rompe si cambias algo y dónde hay riesgos.",
