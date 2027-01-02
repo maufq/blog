@@ -12,10 +12,10 @@
     {
       title: "Silph Co. 0.15: de una oficina 3D a un estudio multiagente",
       description:
-        "Equipos elásticos bajo demanda, ocho ambientes, múltiples proveedores de IA, revisión verificable de entregas y publicación selectiva.",
+        "Qué valor aporta frente a un chat convencional, ejecución real con Gemini 3.5 Flash Lite, diffs verificados y publicación selectiva.",
       date: "02 ENE 2027",
-      readTime: "8 MIN",
-      tags: ["proyectos", "ingenieria", "sliph", "silph", "estudio", "0.15", "agentes", "threejs", "ia"],
+      readTime: "10 MIN",
+      tags: ["proyectos", "ingenieria", "sliph", "silph", "gemini", "flash", "estudio", "0.15", "agentes", "threejs", "ia"],
       tagLabel: "Proyecto",
       path: "posts/silph-co.html",
     },
